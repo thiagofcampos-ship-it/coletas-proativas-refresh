@@ -1,0 +1,21 @@
+name: Refresh Coletas Proativas MLB
+
+on:
+  schedule:
+    - cron: '0 10 * * *'
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Refresh datasets no Grid
+        run: |
+          DOC_ID="01KQSKDC92ZZ4065SZCCJ6PDHX"
+          for ds in months elegiveis bl_migrated mig_cohorts; do
+            echo "Refreshing $ds..."
+            curl -s -X POST "https://grid.melioffice.com/api/v1/documents/$DOC_ID/datasets/$ds/refresh" \
+              -H "Authorization: Bearer ${{ secrets.GRID_TOKEN }}" \
+              -H "Content-Type: application/json" \
+              -d "{}"
+          done
